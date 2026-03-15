@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>LAN Collaboration System</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>LAN Chat + File Sharing</h2>
+
+<p>Welcome {{user}}</p>
+
+<img src="/static/server_qr.png" width="150">
+
+<a href="/logout">Logout</a>
+
+<h3>Real Time Chat</h3>
+
+<div id="chatbox" class="chatbox"></div>
+
+<input id="msg">
+
+<button onclick="sendMessage()">Send</button>
+
+<h3>Drag & Drop File Upload</h3>
+
+<div id="dropzone" class="dropzone">
+
+Drop files here
+
+</div>
+
+<h3>Or Select File to Upload</h3>
+
+<input type="file" id="fileInput">
+
+<button onclick="uploadFile()">Upload</button>
+
+<h3>Available Files</h3>
+
+<ul>
+
+{% for f in files %}
+
+<li>
+{{f}}
+<button onclick="downloadFile('{{f}}')">Download</button>
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+
+</html>
